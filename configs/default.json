@@ -1,0 +1,20 @@
+{
+  "segment_length": 3,
+  "target_delay": 5,
+  "output_resolution": 512,
+  "fps": 15,
+  "mouth_scale": 1.2,
+  "head_motion_scale": 0.8,
+  "blink_threshold": 0.7,
+  "smoothing_factor": 0.6,
+  "identity_strength": 0.8,
+  "motion_strength": 0.7,
+  "renderer": "stub",
+  "diffusion_model": "stabilityai/sd-turbo",
+  "diffusion_steps": 2,
+  "diffusion_strength": 0.42,
+  "diffusion_prompt": "anime character, consistent face, same hairstyle and outfit, portrait, high quality, clean lines",
+  "diffusion_negative": "lowres, bad anatomy, deformed, duplicate face, watermark, text, blurry, extra limbs",
+  "diffusion_cpu_offload": false,
+  "diffusion_control_weight": 0.28
+}

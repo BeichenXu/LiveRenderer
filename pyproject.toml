@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-renderer"
+version = "0.1.0"
+description = "AI character quasi-real-time live renderer MVP (action capture + stub render + stream)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python-headless>=4.8.0",
+  "mediapipe>=0.10.11",
+]
+
+[project.optional-dependencies]
+# Gradio 控制面板与 live-mvp 入口
+ui = [
+  "gradio>=4.0,<5",
+  # Gradio 4.4x 仍用旧式 TemplateResponse(模板名, context)；Starlette 1.0 起要求 (request, name, context)，
+  # 否则首页 500 / Jinja2「unhashable type: dict」。升级 Gradio 5+ 后可与 Starlette 1 并存。
+  "starlette>=0.40,<1",
+  "audioop-lts>=0.2.0; python_version>='3.13'",
+  # Gradio 4.4x 与 huggingface_hub>=0.20 不兼容（HfFolder 已移除），锁旧版直至升级 Gradio 5
+  "huggingface-hub>=0.19.0,<0.20.0",
+]
+dev = [
+  "pytest>=7.4",
+]
+# 真实扩散 I2I（SD-Turbo 等），需 GPU 体验较佳；CPU 可跑但极慢
+ai = [
+  "torch>=2.0",
+  "diffusers>=0.27.0",
+  "transformers>=4.40",
+  "accelerate>=0.27",
+  "safetensors",
+  "pillow>=9.0",
+]
+# 全量：UI + 测试 + 扩散
+all = [
+  "gradio>=4.0,<5",
+  "starlette>=0.40,<1",
+  "audioop-lts>=0.2.0; python_version>='3.13'",
+  "huggingface-hub>=0.19.0,<0.20.0",
+  "pytest>=7.4",
+  "torch>=2.0",
+  "diffusers>=0.27.0",
+  "transformers>=4.40",
+  "accelerate>=0.27",
+  "safetensors",
+  "pillow>=9.0",
+]
+
+[project.scripts]
+live-mvp = "live_renderer.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
